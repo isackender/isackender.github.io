@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Move Bubbles — Chess Move Annotation Generator</title>
+  <link rel="icon" href="assets/chess_03.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="mark" aria-hidden="true">♞</div><div><h1>Move Bubbles<span>.</span></h1><p>Chess move annotation generator</p></div></div>
+    <button id="reset" class="button subtle" type="button">Restore example</button>
+  </header>
+  <main class="workspace">
+    <section class="editor panel" aria-labelledby="editor-title">
+      <div class="section-head"><h2 id="editor-title">Edit annotation</h2></div>
+      <fieldset><legend>Move type</legend><div id="types" class="types"></div></fieldset>
+      <div class="fields">
+        <label>Title<input id="title" maxlength="160" placeholder="Wrist Sacrifice is brilliant"></label>
+        <label>Notation / subtitle <span class="optional">(optional)</span><input id="subtitle" maxlength="160" placeholder="8... Mike · Wrist Sacrifice!!"></label>
+        <label>Description<textarea id="description" rows="5" maxlength="2500" placeholder="Describe the move..."></textarea></label>
+      </div>
+      <div class="separator"></div>
+      <div class="switch-row"><label for="betterEnabled">Show alternative</label><input id="betterEnabled" class="switch" type="checkbox" role="switch"></div>
+      <div id="betterFields" class="fields compact" hidden>
+        <label>Label<input id="betterLabel" maxlength="60" placeholder="Better was:"></label>
+        <label>Better move<input id="better" maxlength="180" placeholder="Keep Walking"></label>
+      </div>
+      <div class="separator"></div>
+      <fieldset><legend>Tags</legend>
+        <div class="preset-tags" id="presetTags"></div>
+        <div id="activeTags" class="active-tags" aria-label="Active tags"></div>
+        <form id="tagForm" class="inline-form"><input id="tagInput" aria-label="Custom tag" maxlength="36" placeholder="Add a custom tag"><button class="button subtle" type="submit">Add</button></form>
+      </fieldset>
+    </section>
+    <section class="preview panel" aria-labelledby="preview-title">
+      <div class="section-head"><div><h2 id="preview-title">Preview</h2><p class="muted hint">The checkerboard shows transparent areas.</p></div><div class="view-toggle" aria-label="Preview background"><button class="view-option selected" data-bg="checker" title="Transparent background" aria-label="Transparent background" aria-pressed="true"><span class="swatch checker"></span></button><button class="view-option" data-bg="light" title="Light background" aria-label="Light background" aria-pressed="false"><span class="swatch light"></span></button><button class="view-option" data-bg="dark" title="Dark background" aria-label="Dark background" aria-pressed="false"><span class="swatch dark"></span></button></div></div>
+      <div id="stage" class="stage checker"><canvas id="preview" aria-label="Annotation preview" role="img"></canvas></div>
+      <div class="preview-meta"><span><span class="status-dot"></span> PNG with transparency</span><span id="dimensions">—</span></div>
+      <details class="settings" open><summary>Layout settings</summary><div class="settings-grid">
+        <label>Bubble width <output id="widthValue"></output><input id="width" type="range" min="320" max="1000" step="10"></label>
+        <label>Icon size <output id="iconSizeValue"></output><input id="iconSize" type="range" min="56" max="220" step="4"></label>
+        <label>Text size <output id="fontSizeValue"></output><input id="fontSize" type="range" min="14" max="34" step="1"></label>
+        <label>Spacing <output id="gapValue"></output><input id="gap" type="range" min="0" max="120" step="2"></label>
+        <label>Bubble opacity <output id="opacityValue"></output><input id="opacity" type="range" min="30" max="100" step="5"></label>
+        <label>Accent color<input type="color" id="accent"></label>
+      </div></details>
+      <div class="export">
+        <div class="export-options"><label>Export<select id="exportPart"><option value="all">Icon + bubble</option><option value="bubble">Bubble only</option><option value="icon">Icon only</option></select></label><label>Resolution<select id="scale"><option value="1">1×</option><option value="2">2× · high quality</option><option value="3">3×</option></select></label></div>
+        <div class="actions"><button id="download" class="button primary" type="button"><span aria-hidden="true">↓</span> Download PNG</button><button id="copy" class="button subtle" type="button">Copy image</button></div>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Your browser generates everything locally. Images and text stay on your device.</footer>
+</body>
+</html>
